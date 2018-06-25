@@ -1,10 +1,10 @@
 以加利福尼亚房价数据为例 （详细代码可以参考[Housing.py](https://github.com/jancywen/ml_learning/blob/master/Housing/Housing.py)）
 
-#一，读取数据
+# 一，读取数据
 
 `housing = pd.read_csv(csv_path)`
 
-#二，查看数据的基本信息
+# 二，查看数据的基本信息
 a、可以用head() 方法查看数据前五行
 
 `housing.head()`
@@ -46,9 +46,14 @@ c、用descirbe()查看数值属性的总结 count：非空行数；mean：平�
 
 # 三、清理数据
 1、dropna()：删除属性为空的实例
+
     housing.dropna(subset=["total_bedroms"])
+
 2、drop()：删除整个属性
+
     housing.drop("total_bedrooms", axis=1)
+
 3、fillna()：采用其他值填充
+
     median = housing["total_bedrooms"].median()
     housing["total_bedrooms"].fillna(median)
