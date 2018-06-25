@@ -57,3 +57,19 @@ c、用descirbe()查看数值属性的总结 count：非空行数；mean：平�
 
     median = housing["total_bedrooms"].median()
     housing["total_bedrooms"].fillna(median)
+注意：如果采用第三种方法，你需要在训练集中计算平均值，填充训练集中的空值；测试集中的空值也得用次平均值填充，在运行此模型后遇到的新样本时也得用此平均值填充空值
+
+4、Imputer
+
+    from sklearn.preprocessing import Imputer
+    imputer = Imputer(strategy="median")
+因为median只能适用于数值属性，所以要拷贝一份没有 `ocean_proximity` 属性的数据
+    housing_num = housing.drop("ocean_proximity", axis=1)
+    
+    imputer.fit(housing_num)
+计算每个属性的中值并将结果存储在它的 `statistics_` 实例变量中。
+
+    X = imputer.transform(housing_num)
+X的类型是`Numpy array`，可以用 `pd.DataFrame()` 方法转换类型
+
+    housing_tr = pd.DataFrame(X, columns=housing_num.columns)
