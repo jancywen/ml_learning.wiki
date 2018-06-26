@@ -64,6 +64,7 @@ c、用descirbe()查看数值属性的总结 count：非空行数；mean：平�
     from sklearn.preprocessing import Imputer
     imputer = Imputer(strategy="median")
 因为median只能适用于数值属性，所以要拷贝一份没有 `ocean_proximity` 属性的数据
+
     housing_num = housing.drop("ocean_proximity", axis=1)
     
     imputer.fit(housing_num)
@@ -116,3 +117,24 @@ X的类型是`Numpy array`，可以用 `pd.DataFrame()` 方法转换类型
            [0, 1, 0, 0, 0],
            [1, 0, 0, 0, 0],
            [0, 0, 0, 1, 0]])
+
+# 五、特征缩放
+1、Min-max scaling：移动、重新缩放值，最终值位于 0~1 区间；减去最小值，除以最大值减去最小值
+
+    from sklearn.preprocessing import Imputer
+    imputer = Imputer(strategy='median')
+    housing_num = housing.drop("ocean_proximity", axis=1)
+    imputer.fit(housing_num)
+    X = imputer.transform(housing_num)
+
+    from sklearn.preprocessing import MinMaxScaler
+    min_max_scaled_X = MinMaxScaler().fit_transform(X)
+    print(min_max_scaled_X[0])
+
+2、StandardScaler：均值：0，方差：1。减去均值，除以方差；**对异常值不敏感**
+
+    from sklearn.preprocessing import StandardScaler
+    standar_scaled_X = StandardScaler().fit_transform(X)
+    print(standar_scaled_X[0])
+**与所有转换一样，重要的是只将标量应用于训练数据，而不是整个数据集(包括测试集)。只有这样，您才能使用它们来转换训练集和测试集(以及新数据)。**
+
