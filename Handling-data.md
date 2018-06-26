@@ -109,7 +109,8 @@ X的类型是`Numpy array`，可以用 `pd.DataFrame()` 方法转换类型
 
     >>> from sklearn.preprocessing import LabelBinarizer
     >>> encoder = LabelBinarizer()
-    >>> housing_cat_1hot = encoder.fit_transform(housing_cat) >>> housing_cat_1hot
+    >>> housing_cat_1hot = encoder.fit_transform(housing_cat)
+    >>> housing_cat_1hot
     array([[0, 1, 0, 0, 0],
            [0, 1, 0, 0, 0],
            [0, 0, 0, 0, 1],
