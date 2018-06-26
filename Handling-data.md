@@ -73,3 +73,46 @@ c、用descirbe()查看数值属性的总结 count：非空行数；mean：平�
 X的类型是`Numpy array`，可以用 `pd.DataFrame()` 方法转换类型
 
     housing_tr = pd.DataFrame(X, columns=housing_num.columns)
+
+# 四、处理文本和类别属性
+1、LabelEncoder 将 `text categories` 转换成 `integer categories`
+
+    from sklearn.preprocessing import LabelEncoder
+    encoder = LabelEncoder()
+    housing_cat = housing["ocean_proximity"]
+    housing_cat_encoded = encoder.fit_transform(housing_cat) 
+    housing_cat_encoded
+
+    array([1, 1, 4, ..., 1, 0, 3])
+使用`classes_ `属性查看编码器学到的映射
+
+    print(encoder.classes_)
+
+    ['<1H OCEAN' 'INLAND' 'ISLAND' 'NEAR BAY' 'NEAR OCEAN']
+
+2、OneHotEncoder 将 `integer categories` 转换为 `one-hot` 向量（housing_cat_encoded是一维向量，需要转换一下）
+
+    >>> from sklearn.preprocessing import OneHotEncoder
+    >>> encoder = OneHotEncoder()
+    >>> housing_cat_1hot = encoder.fit_transform(housing_cat_encoded.reshape(-1,1))
+    >>> housing_cat_1hot
+    <16513x5 sparse matrix of type '<class 'numpy.float64'>'
+              with 16513 stored elements in Compressed Sparse Row format>
+
+    >>> housing_cat_1hot.toarray()
+    array([[ 0., 1., 0., 0., 0.],
+           [ 0., 1., 0., 0., 0.],
+           [ 0., 0., 0., 0., 1.]
+           ...
+3、LabelBinarizer 直接将 `text categories` 转换成 `one-hot` 向量
+
+    >>> from sklearn.preprocessing import LabelBinarizer
+    >>> encoder = LabelBinarizer()
+    >>> housing_cat_1hot = encoder.fit_transform(housing_cat) >>> housing_cat_1hot
+    array([[0, 1, 0, 0, 0],
+           [0, 1, 0, 0, 0],
+           [0, 0, 0, 0, 1],
+           ...,
+           [0, 1, 0, 0, 0],
+           [1, 0, 0, 0, 0],
+           [0, 0, 0, 1, 0]])
