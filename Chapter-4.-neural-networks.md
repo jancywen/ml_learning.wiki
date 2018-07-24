@@ -28,7 +28,7 @@
 ## BP 
 `error BackPropagation` 误差逆传播
 ### BP标准算法
-给定训练集 D = {(𝒙<sub>1</sub>, 𝒚<sub>1</sub>), (𝒙<sub>2</sub>, 𝒚<sub>2</sub>),..., (𝒙<sub>𝑚</sub>, 𝒚<sub>𝑚</sub>)},𝒙<sub>𝑖</sub> ∊ ℝ<sup>𝑑</sup>，𝒚<sub>𝑖</sub> ∊ ℝ<sup>𝑙</sup> 即输入示例由 𝑑 个属性描述，输出 𝑙 维实值向量.下图给出了一个拥有 𝑑 个输入神经元、 𝑙 个输出神经元、 𝑞 个隐层神经元的多层前馈网络结构，其中输出层第 𝑗 个神经元的阀值 用。𝜃<sub>𝑗</sub> 表示，隐层第 ℎ 个神经元的阔值用 𝛾<sub>ℎ</sub> 表示.输入层第 𝑖 个神经元与隐层第 ℎ 个神经元之间的连接权为 𝑣<sub>𝑖ℎ</sub>，隐层第 ℎ 个神经元与输出层第 𝑗 个神经元之间 的连接权为 𝑤<sub>ℎ𝑗</sub>. 记隐层第 ℎ 个神经元接收到的输入为𝛼<sub>ℎ</sub> = ∑<sup>𝑑</sup><sub>𝑖=1</sub>𝑣<sub>𝑖ℎ</sub>𝑥<sub>𝑖<sub>， 输出 层第 𝑗 个神经元接收到的输入为 𝛽<sub>𝑗</sub> = ∑<sup>𝑞</sup><sub>ℎ=1</sub>𝑤<sub>ℎ𝑗</sub>𝑏<sub>ℎ<sub>， 其中 𝑏<sub>ℎ<sub> 为隐层第 ℎ 个神经元的输。假设隐层和输出层神经元都使用Sigmoid函数
+给定训练集 D = {(𝒙<sub>1</sub>, 𝒚<sub>1</sub>), (𝒙<sub>2</sub>, 𝒚<sub>2</sub>),..., (𝒙<sub>𝑚</sub>, 𝒚<sub>𝑚</sub>)},𝒙<sub>𝑖</sub> ∊ ℝ<sup>𝑑</sup>，𝒚<sub>𝑖</sub> ∊ ℝ<sup>𝑙</sup> 即输入示例由 𝑑 个属性描述，输出 𝑙 维实值向量.下图给出了一个拥有 𝑑 个输入神经元、 𝑙 个输出神经元、 𝑞 个隐层神经元的多层前馈网络结构，其中输出层第 𝑗 个神经元的阀值 用。𝜃<sub>𝑗</sub> 表示，隐层第 ℎ 个神经元的阔值用 𝛾<sub>ℎ</sub> 表示.输入层第 𝑖 个神经元与隐层第 ℎ 个神经元之间的连接权为 𝑣<sub>𝑖ℎ</sub>，隐层第 ℎ 个神经元与输出层第 𝑗 个神经元之间 的连接权为 𝑤<sub>ℎ𝑗</sub>. 记隐层第 ℎ 个神经元接收到的输入为𝛼<sub>ℎ</sub> = ∑<sup>𝑑</sup><sub>𝑖=1</sub>𝑣<sub>𝑖ℎ</sub>𝑥<sub>𝑖</sub>， 输出 层第 𝑗 个神经元接收到的输入为 𝛽<sub>𝑗</sub> = ∑<sup>𝑞</sup><sub>ℎ=1</sub>𝑤<sub>ℎ𝑗</sub>𝑏<sub>ℎ</sub>， 其中 𝑏<sub>ℎ</sub> 为隐层第 ℎ 个神经元的输。假设隐层和输出层神经元都使用Sigmoid函数
 
 ![5.3](https://github.com/jancywen/roo/tree/master/ml_algorithm_image/neural_networks/5.3_BP_network.jpg)
 
