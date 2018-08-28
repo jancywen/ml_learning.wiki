@@ -1,7 +1,7 @@
 结巴中文分词
 
 ### 安装
-直接用 conda install jieba 安装报错，是因为anaconda 只能安装python的官方包，请参照：[Anaconda安装jieba、wordcloud等第三方库](https://blog.csdn.net/zhaohaibo_/article/details/79253740)
+直接用 conda install jieba 安装报错，是因为anaconda 只能安装python的官方包，请参照：[Anaconda安装jieba、wordcloud等第三方库](https://blog.csdn.net/jancywen/article/details/82151851)
 
 ## 主要功能
 ### 分词
